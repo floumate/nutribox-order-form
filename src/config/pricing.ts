@@ -1,6 +1,6 @@
 import type { Lang, PackageId, PackageKind, PlanId, Sex } from "../types";
 import { getMacros, isMaxPlan } from "./plans";
-import { PARTNER_ENABLED, PRICING_V3 } from "./flags";
+import { DISCOUNT_CODES_ENABLED, PARTNER_ENABLED, PRICING_V3 } from "./flags";
 
 // =====================================================================
 // NUTRIBOX 3.0 (staging dok se ne pusti - flags.ts PRICING_V3).
@@ -8,7 +8,7 @@ import { PARTNER_ENABLED, PRICING_V3 } from "./flags";
 // Cena zavisi od PAKETA i VELIČINE, a veličina od kalorija (pol + plan):
 //   XS–M = 1.300–2.000 kcal · L = 2.600 kcal · XL = 3.000 kcal
 // Isti obračun radi Nikolin backend iz `gender` + `goal`, pa forma mora da
-// prikazuje tačno ove iznose. Nema probnog paketa ni kodova popusta.
+// prikazuje tačno ove iznose. Nema probnog paketa. Popust kod: DISCOUNTS_V3.
 // =====================================================================
 
 export type SizeTier = "base" | "L" | "XL";
@@ -52,9 +52,35 @@ const PARTIAL_PRICES: Partial<Record<PackageId, number>> = {
   "5-dnevni": 12400,
 };
 
-/** Porudžbina preko partner linka, kad je partner uključen (flags.ts). */
-export function isPartnerOrder(ctx: { partner?: boolean }): boolean {
-  return PARTNER_ENABLED && ctx.partner === true;
+/**
+ * Popust kodovi od Nutribox 3.0 (?discountCode=), u procentima. Vuksan,
+ * 30.11.2026: NUTRI20 = -20%. Isti obračun radi Nikolin backend:
+ *   - popust ide na paket (pun ili 2 obroka, sve veličine), dodatak po
+ *     punoj ceni;
+ *   - kod se ne sabira sa partner popustom (backend:
+ *     DISCOUNT_STACKING_NOT_ALLOWED) - uz kod partner ne važi;
+ *   - velika i mala slova svejedno.
+ * Nepoznat kod backend odbija (INVALID_DISCOUNT_CODE), pa forma dalje šalje
+ * samo kodove iz ove liste.
+ */
+const DISCOUNTS_V3: Record<string, number> = {
+  NUTRI20: 20,
+};
+
+/** Važeći popust kod iz linka ("NUTRI20") ili "" (nema, nepoznat, ugašen, custom plan). */
+export function activeDiscountCode(ctx: { discountCode?: string; isCustomPlan?: boolean }): string {
+  if (!DISCOUNT_CODES_ENABLED || ctx.isCustomPlan) return "";
+  const code = (ctx.discountCode ?? "").trim().toUpperCase();
+  return DISCOUNTS_V3[code] != null ? code : "";
+}
+
+/** Porudžbina preko partner linka, kad je partner uključen (flags.ts) i nema popust koda. */
+export function isPartnerOrder(ctx: {
+  partner?: boolean;
+  discountCode?: string;
+  isCustomPlan?: boolean;
+}): boolean {
+  return PARTNER_ENABLED && ctx.partner === true && !activeDiscountCode(ctx);
 }
 
 /** Paketi koji postoje u ovoj verziji cena (3.0 nema probni). */
@@ -179,11 +205,13 @@ export function computePrice(
     return CUSTOM_PRICES[ctx.customPlanName] ?? null;
   }
 
-  // Nutribox 3.0: samo veličina, bez kodova popusta; partner - popust.
+  // Nutribox 3.0: cena po veličini; popust kod (procenat) ili partner - popust.
   if (PRICING_V3) {
     const full =
       kind === "partial" ? PARTIAL_PRICES[packageId] : PRICES_V3[packageId]?.[sizeTier(plan, pol)];
     if (full == null) return null;
+    const code = activeDiscountCode(ctx);
+    if (code) return Math.round((full * (100 - (DISCOUNTS_V3[code] ?? 0))) / 100);
     return isPartnerOrder(ctx) ? full - (PARTNER_DISCOUNT[packageId] ?? 0) : full;
   }
 

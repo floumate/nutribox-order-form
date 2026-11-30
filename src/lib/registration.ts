@@ -3,7 +3,7 @@ import { urlContext } from "./urlParams";
 import { getPhoneNumber } from "./phone";
 import { getPackage, packageCode } from "../config/packages";
 import { isMaxPlan } from "../config/plans";
-import { activeAddOn, orderKind, orderTotal, partnerActive, selectedMeals } from "./order";
+import { activeAddOn, discountActive, orderKind, orderTotal, partnerActive, selectedMeals } from "./order";
 import { PRICING_V3 } from "../config/flags";
 import type { PlanId } from "../types";
 
@@ -147,8 +147,11 @@ export function buildRegistration(): Record<string, unknown> | null {
 
   // Referral / promo.
   if (urlContext.referredBy) reg.preporucenOd = urlContext.referredBy;
-  // Od Nutribox 3.0 kodova popusta nema - kod iz starog linka se ne šalje.
-  if (urlContext.discountCode && !PRICING_V3) reg.promoKod = urlContext.discountCode;
+  // Od Nutribox 3.0 ide samo važeći kod (DISCOUNTS_V3); `cena` je već sa popustom.
+  if (PRICING_V3) {
+    const code = discountActive();
+    if (code) reg.promoKod = code;
+  } else if (urlContext.discountCode) reg.promoKod = urlContext.discountCode;
 
   // Firma (Nikola ne traži emailFirme).
   if (nacin === "Firma") {

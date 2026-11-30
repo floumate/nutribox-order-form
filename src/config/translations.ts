@@ -115,6 +115,7 @@ const SR_UI = {
   sumSave: "Sačuvaj",
   sumTotal: "Ukupno",
   partnerPrice: "Partnerska cena",
+  discountPrice: "cena sa popustom",
 
   // Downsell (2 obroka) i dodatak (Nutribox 3.0)
   mealsTitle: "Izaberi dva obroka",
@@ -246,6 +247,7 @@ const EN_UI: Record<UiKey, string> = {
   sumSave: "Save",
   sumTotal: "Total",
   partnerPrice: "Partner price",
+  discountPrice: "discounted price",
 
   mealsTitle: "Choose two meals",
   mealsSubtitle: "Partial plan: two main meals a day. Tap the two you want.",
@@ -370,6 +372,7 @@ const RU_UI: Record<UiKey, string> = {
   sumSave: "Сохранить",
   sumTotal: "Итого",
   partnerPrice: "Партнёрская цена",
+  discountPrice: "цена со скидкой",
 
   mealsTitle: "Выберите два приёма пищи",
   mealsSubtitle: "Частичный план: два основных приёма пищи в день. Нажмите на два, которые хотите.",

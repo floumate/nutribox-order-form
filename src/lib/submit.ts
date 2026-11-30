@@ -6,7 +6,7 @@ import { cancelAbandoned } from "./abandoned";
 import { backupOrder, getWorkingOrderId, markBackupConfirmed } from "./backup";
 import { getPackage, packageCode, raiffeisenCode } from "../config/packages";
 import { computePrice, formatPrice } from "../config/pricing";
-import { activeAddOn, orderKind, orderTotal, partnerActive, selectedMeals } from "./order";
+import { activeAddOn, discountActive, orderKind, orderTotal, partnerActive, selectedMeals } from "./order";
 import { isMaxPlan } from "../config/plans";
 import { ENDPOINTS } from "../config/endpoints";
 import { CARD_PAYMENT_ENABLED, CHECKOUT_FIRST, PRICING_V3, SEND_GENDER_GOAL, UPLATNICA_PATH } from "../config/flags";
@@ -291,10 +291,12 @@ export function attachSubmit(form: HTMLFormElement): void {
     if (urlContext.isCustomPlan) {
       checkoutPayload.customPlanName = urlContext.customPlanName;
     }
-    // Nutribox 3.0: kodova popusta nema, a novi backend nepoznat kod odbija
-    // (INVALID_DISCOUNT_CODE) - kod iz starog linka ne sme da obori plaćanje.
+    // Nutribox 3.0: backend nepoznat kod odbija (INVALID_DISCOUNT_CODE) - kod
+    // iz starog linka ne sme da obori plaćanje. Ide samo važeći kod (NUTRI20).
     if (PRICING_V3) {
-      delete checkoutPayload.discountCode;
+      const code = discountActive();
+      if (code) checkoutPayload.discountCode = code;
+      else delete checkoutPayload.discountCode;
       delete checkoutPayload.affiliate;
     }
     // Partner: iznos računa backend iz paketa, veličine i ove oznake.

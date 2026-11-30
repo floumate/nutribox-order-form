@@ -109,11 +109,11 @@ export const PARTNER_ENABLED = PARTNER_BY_ENV[ENV] && PRICING_V3;
  * Iznos za karticu računa Nikolin backend, pa kod mora da postoji i tamo.
  * Staging backend (30.11.2026): NUTRI20 radi, isti obračun kao forma
  * (62.720 za 28 dana, dodatak po punoj ceni, uz partnera odbija sa
- * DISCOUNT_STACKING_NOT_ALLOWED). Prod: uključiti tek kad se na prod
- * checkout-u vidi isti iznos.
+ * DISCOUNT_STACKING_NOT_ALLOWED). Prod backend isto (30.11.2026: prod
+ * checkout za 28 dana uz NUTRI20 = 62.720,00 RSD), pa je uključeno na oba.
  */
 const DISCOUNT_CODES_BY_ENV: Record<Env, boolean> = {
-  prod: false,
+  prod: true,
   staging: true,
 };
 

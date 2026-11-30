@@ -103,6 +103,23 @@ const PARTNER_BY_ENV: Record<Env, boolean> = {
 export const PARTNER_ENABLED = PARTNER_BY_ENV[ENV] && PRICING_V3;
 
 /**
+ * Nutribox 3.0: popust kod u linku (`?discountCode=NUTRI20` = -20%),
+ * Vuksanov zahtev 30.11.2026. Kodovi i procenti: DISCOUNTS_V3 u pricing.ts.
+ *
+ * Iznos za karticu računa Nikolin backend, pa kod mora da postoji i tamo.
+ * Staging backend (30.11.2026): NUTRI20 radi, isti obračun kao forma
+ * (62.720 za 28 dana, dodatak po punoj ceni, uz partnera odbija sa
+ * DISCOUNT_STACKING_NOT_ALLOWED). Prod backend isto (30.11.2026: prod
+ * checkout za 28 dana uz NUTRI20 = 62.720,00 RSD), pa je uključeno na oba.
+ */
+const DISCOUNT_CODES_BY_ENV: Record<Env, boolean> = {
+  prod: true,
+  staging: true,
+};
+
+export const DISCOUNT_CODES_ENABLED = DISCOUNT_CODES_BY_ENV[ENV] && PRICING_V3;
+
+/**
  * Nutribox 3.0, Nikolin dodatak (30.10.2026) + Dušanov prototip (30.10.2026):
  *   - downsell forma (?brojobroka=2): paket sa 2 glavna obroka
  *     (`partial_*`), bez cilja, pola i kalorija, ista cena za sve

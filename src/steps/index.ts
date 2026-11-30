@@ -21,6 +21,7 @@ import {
   orderKind,
   orderTotal,
   partnerActive,
+  discountActive,
   selectedMeals,
 } from "../lib/order";
 import { MEAL_SLOTS, addOnPrice, addOnsFor, packageDays } from "../config/extras";
@@ -257,13 +258,14 @@ function renderAddOnCards(container: HTMLElement): void {
 
 function renderPackageCards(container: HTMLElement): void {
   const L = labels();
-  const partner = isPartnerOrder(urlContext);
+  // Partner ili popust kod: precrtana puna cena iznad nove.
+  const reduced = isPartnerOrder(urlContext) || discountActive() !== "";
   const kind = orderKind();
   const cardHtml = (p: (typeof PACKAGES)[number]): string => {
     const price = computePrice(p.id, urlContext, state.plan, state.pol, kind);
-    // Partner link: precrtana puna cena iznad nove, da se vidi popust.
-    const full = partner
-      ? computePrice(p.id, { ...urlContext, partner: false }, state.plan, state.pol, kind)
+    // Partner link / popust kod: precrtana puna cena iznad nove, da se vidi popust.
+    const full = reduced
+      ? computePrice(p.id, { ...urlContext, partner: false, discountCode: "" }, state.plan, state.pol, kind)
       : null;
     const discounted = price != null && full != null && full !== price;
     const priceHtml =
@@ -721,7 +723,11 @@ export function buildSteps(form: HTMLFormElement): StepConfig[] {
       (urlContext.agreedPrice
         ? ""
         : `<div class="summary__row summary__total"><span class="summary__label">${t("sumTotal")}${
-            partnerActive() ? ` <small class="summary__partner">(${t("partnerPrice")})</small>` : ""
+            partnerActive()
+              ? ` <small class="summary__partner">(${t("partnerPrice")})</small>`
+              : discountActive()
+                ? ` <small class="summary__partner">(${t("discountPrice")})</small>`
+                : ""
           }</span><strong>${formatPriceDisplay(price, getLang())} RSD</strong></div>`);
   };
 

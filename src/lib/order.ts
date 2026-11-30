@@ -1,7 +1,7 @@
 import { state } from "./state";
 import { urlContext } from "./urlParams";
 import { EXTRAS_ENABLED } from "../config/flags";
-import { computePrice, isPartnerOrder } from "../config/pricing";
+import { activeDiscountCode, computePrice, isPartnerOrder } from "../config/pricing";
 import { MEAL_SLOTS, addOnPrice } from "../config/extras";
 import type { AddOnCode, MealSlot, PackageKind } from "../types";
 
@@ -33,6 +33,11 @@ export function orderKind(): PackageKind {
 /** Partner popust - uz pun paket i uz paket sa 2 obroka (ne na dodatak). */
 export function partnerActive(): boolean {
   return isPartnerOrder(urlContext);
+}
+
+/** Važeći popust kod iz linka (npr. "NUTRI20") ili "". */
+export function discountActive(): string {
+  return activeDiscountCode(urlContext);
 }
 
 /** Izabrani obroci redom doručak → večera (samo downsell). */

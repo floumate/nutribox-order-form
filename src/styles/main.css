@@ -220,6 +220,19 @@ body {
 .card-grid--4 {
   grid-template-columns: repeat(4, 1fr);
 }
+/* 5 jelovnika (sa posnim): 3 gore, 2 dole centrirano. */
+.card-grid--5 {
+  grid-template-columns: repeat(6, 1fr);
+}
+.card-grid--5 > * {
+  grid-column: span 2;
+}
+.card-grid--5 > :nth-child(4) {
+  grid-column: 2 / span 2;
+}
+.card-grid--5 > :nth-child(5) {
+  grid-column: 4 / span 2;
+}
 
 .card {
   display: flex;
@@ -946,8 +959,18 @@ body {
     font-size: 22px;
   }
   .card-grid--3,
-  .card-grid--4 {
+  .card-grid--4,
+  .card-grid--5 {
     grid-template-columns: repeat(2, 1fr);
+  }
+  .card-grid--5 > *,
+  .card-grid--5 > :nth-child(4),
+  .card-grid--5 > :nth-child(5) {
+    grid-column: auto;
+  }
+  /* Peti (posni) sam u redu: preko cele širine. */
+  .card-grid--5 > :nth-child(5) {
+    grid-column: 1 / -1;
   }
   .stats {
     grid-template-columns: repeat(2, 1fr);
@@ -974,6 +997,7 @@ body {
   .card-grid--2,
   .card-grid--3,
   .card-grid--4,
+  .card-grid--5,
   .pkg-grid {
     grid-template-columns: 1fr;
   }

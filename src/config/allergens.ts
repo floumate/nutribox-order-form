@@ -14,6 +14,7 @@ export const ALLERGENS_BY_DIET: Record<DietId, string[]> = {
   fish: ["Gluten", "Laktoza", "Orašasti plodovi", "Morski plodovi"],
   vegan: ["Gluten", "Orašasti plodovi"],
   vegetarian: ["Gluten", "Laktoza", "Orašasti plodovi"],
+  fasting: [],
 };
 
 /**
@@ -26,6 +27,8 @@ const ALLERGENS_BY_DIET_V3: Record<DietId, string[]> = {
   fish: ["Gluten", "Laktoza"],
   vegan: [],
   vegetarian: ["Gluten"],
+  // Posni: za sada bez izbacivanja - čeka se odgovor šta sme da se izbaci.
+  fasting: [],
 };
 
 /** Parovi koji ne smeju zajedno (3.0: izbalansirani bez glutena I laktoze). */

@@ -182,6 +182,9 @@ function renderPolCards(container: HTMLElement): void {
 
 function renderDietCards(container: HTMLElement): void {
   const L = labels();
+  // 4 jelovnika u redu; sa posnim (5) raspored 3 + 2.
+  container.classList.toggle("card-grid--4", DIET_TYPES.length !== 5);
+  container.classList.toggle("card-grid--5", DIET_TYPES.length === 5);
   container.innerHTML = DIET_TYPES.map(
     (d) => `
     <button type="button" class="card card--choice" data-choice="${d.id}">

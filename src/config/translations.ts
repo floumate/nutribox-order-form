@@ -503,6 +503,10 @@ const EN_DATA: DataLabels = {
       label: "Vegetarian menu",
       description: "Includes vegetables, fruit, grains, legumes, eggs and dairy",
     },
+    fasting: {
+      label: "Fasting menu",
+      description: "No meat, eggs or dairy; vegetables, grains and legumes, and it may include fish",
+    },
   },
   allergens: {
     Gluten: "Gluten",
@@ -572,6 +576,10 @@ const RU_DATA: DataLabels = {
     vegetarian: {
       label: "Вегетарианское меню",
       description: "Включает овощи, фрукты, злаки, бобовые, яйца и молочные продукты",
+    },
+    fasting: {
+      label: "Постное меню",
+      description: "Без мяса, яиц и молочных продуктов: овощи, злаки и бобовые, может включать рыбу",
     },
   },
   allergens: {

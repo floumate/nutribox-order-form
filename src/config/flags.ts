@@ -141,6 +141,21 @@ const EXTRAS_BY_ENV: Record<Env, boolean> = {
 export const EXTRAS_ENABLED = EXTRAS_BY_ENV[ENV] && PRICING_V3;
 
 /**
+ * Posni jelovnik (Nikolin zahtev, 05.12.2026): peta kartica u koraku
+ * "Izaberi svoj tip jelovnika", šalje se kao `tipIshrane: "fasting"`.
+ * Za sada bez opcija za izbacivanje namirnica (čeka se odgovor šta može da
+ * se izbaci iz posnog menija).
+ *
+ * Samo staging dok Nikola ne potvrdi da backend prima "fasting".
+ */
+const FASTING_MENU_BY_ENV: Record<Env, boolean> = {
+  prod: false,
+  staging: true,
+};
+
+export const FASTING_MENU = FASTING_MENU_BY_ENV[ENV];
+
+/**
  * Jezici forme, po okruženju.
  *
  *   ["sr"]             = forma samo na srpskom, bez izbora jezika

@@ -92,7 +92,7 @@ export function buildRegistration(): Record<string, unknown> | null {
     datumRodjenja: state.datumRodjenja,
     email: state.email,
     brojTelefona: getPhoneNumber() || state.telefon,
-    tipIshrane: tip, // diet id = balance | fish | vegan | vegetarian
+    tipIshrane: tip, // diet id = balance | fish | vegan | vegetarian | fasting
     paket: paketKod,
     datumPocetka: state.datumDostave,
     naselje: state.dostava.naselje,

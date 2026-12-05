@@ -6,7 +6,7 @@ export type PlanId = "nutrislim" | "nutribalance" | "nutripump" | "nutrimax";
 
 export type Sex = "Muški" | "Ženski";
 
-export type DietId = "balance" | "fish" | "vegetarian" | "vegan";
+export type DietId = "balance" | "fish" | "vegetarian" | "vegan" | "fasting";
 
 export type PackageId =
   | "28-dnevni"
